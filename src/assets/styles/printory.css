@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+    --bg: #050608;
+    --sf: #0f1115;
+    --sf2: #171a20;
+    --tx: #f2f4f8;
+    --mu: #8b93a3;
+    --ln: #252932;
+    --ac: #3b8cff;
+    --ac2: #0f2a4f;
+    --gr: #4ade80;
+    --rd: #f87171;
+    --yl: #fb923c;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: dark
+}
+
+@media(prefers-color-scheme:light) {
+    :root:not([data-theme="dark"]) {
+        --bg: #f3f5f9;
+        --sf: #fff;
+        --sf2: #eef1f6;
+        --tx: #10131a;
+        --mu: #5d6676;
+        --ln: #dde2ea;
+        --ac: #1f6feb;
+        --ac2: #e2edff;
+        --gr: #15803d;
+        --rd: #dc2626;
+        --yl: #c2570c;
+        color-scheme: light
+    }
+}
+
+:root[data-theme="light"] {
+    --bg: #f3f5f9;
+    --sf: #fff;
+    --sf2: #eef1f6;
+    --tx: #10131a;
+    --mu: #5d6676;
+    --ln: #dde2ea;
+    --ac: #1f6feb;
+    --ac2: #e2edff;
+    --gr: #15803d;
+    --rd: #dc2626;
+    --yl: #c2570c;
+    color-scheme: light
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+body {
+    margin: 0;
+    background: var(--bg) !important;
+    color: var(--tx);
+    font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root,html,body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+ padding: 0;
+}
+/* Keyboard accessibility */
+
+:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--mu);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ln);
+}

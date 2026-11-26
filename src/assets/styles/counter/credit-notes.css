@@ -1,0 +1,324 @@
+.cnx-page {
+    flex: 1;
+    padding: 24px 28px 40px;
+    color: var(--tx);
+    background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+.cnx-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.cnx-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.cnx-intro {
+    margin: 0 0 18px;
+    max-width: 1540px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mu);
+}
+
+/* Panels */
+.cnx-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 18px;
+    padding: 20px 22px;
+}
+
+/* Stats */
+.cnx-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.cnx-stat-label {
+    display: block;
+    font-size: 14px;
+    color: var(--mu);
+}
+
+.cnx-stat-value {
+    display: block;
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.cnx-stat-value--warn {
+    color: var(--yl);
+}
+
+/* Table */
+.cnx-scroll {
+    overflow-x: auto;
+}
+
+.cnx-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cnx-table th {
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--mu);
+    background: var(--sf2);
+    font-size: 16px;
+}
+
+.cnx-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--ln);
+    font-size: 12px;
+    font-size: 14px;
+}
+
+.cnx-muted {
+    color: var(--mu);
+}
+
+/* Form */
+.cnx-fields {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px 16px;
+}
+
+.cnx-field {
+    min-width: 0;
+}
+
+.cnx-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tx);
+}
+
+.cnx-static {
+    padding: 12px 0;
+}
+
+.cnx-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--tx);
+    background: var(--bg);
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    color-scheme: dark;
+}
+
+.cnx-input:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 1px;
+}
+
+.cnx-remarks {
+    margin-top: 14px;
+}
+
+.cnx-textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+/* Buttons */
+.cnx-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.cnx-btn {
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.cnx-btn--primary {
+    color: #fff;
+    background: var(--ac);
+}
+
+.cnx-btn--primary:hover {
+    filter: brightness(1.1);
+}
+
+.cnx-btn--ghost {
+    color: var(--tx);
+    background: transparent;
+    border-color: var(--ln);
+}
+
+.cnx-btn--ghost:hover {
+    background: var(--sf2);
+}
+
+.cnx-btn:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .cnx-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cnx-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .cnx-page {
+        padding: 16px;
+    }
+
+    .cnx-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .cnx-actions {
+        flex-wrap: wrap;
+    }
+}
+/* ===== Lines to credit / stacked panels ===== */
+.cnx-page > .cnx-panel + .cnx-panel {
+  margin-top: 18px;
+}
+.cnx-subtitle {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cnx-qty-cell {
+  width: 120px;
+}
+.cnx-qty {
+  width: 90px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.cnx-summary {
+  margin: 14px 0;
+}
+
+/* ===== List: link, tag, small buttons ===== */
+.cnx-link {
+  padding: 0;
+  font: inherit;
+  color: #7aa2ff;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.cnx-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cnx-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ac);
+  background: var(--ac2);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cnx-btn--sm {
+  padding: 7px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.cnx-row-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ===== Detail / printable paper ===== */
+.cnx-paper {
+  margin-bottom: 18px;
+  padding: 48px 50px;
+  color: #10131a;
+  background: #fff;
+  line-height: 1.55;
+}
+.cnx-paper-title {
+  margin: 0 0 18px;
+  font-size: 22px;
+}
+.cnx-paper-totals {
+  text-align: right;
+}
+.cnx-paper .cnx-table th {
+  color: #444;
+  background: #eef1f6;
+}
+.cnx-paper .cnx-table td {
+  background: #fff;
+  border-color: #dde2ea;
+}
+.cnx-audit-item {
+  margin-top: 8px;
+}
+
+/* ===== Printing: only the credit note is printed ===== */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  /* hide everything on the page (sidebar, top bar...) then show only the paper */
+  body * {
+    visibility: hidden !important;
+  }
+  .cnx-paper,
+  .cnx-paper * {
+    visibility: visible !important;
+  }
+  .cnx-paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    background: #fff;
+  }
+  .cnx-paper .cnx-table {
+    font-size: 12px;
+  }
+  .cnx-noprint {
+    display: none !important;
+  }
+}

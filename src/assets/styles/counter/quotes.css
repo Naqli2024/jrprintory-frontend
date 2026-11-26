@@ -1,0 +1,242 @@
+/* Quotes module – all classes prefixed with "qt-" */
+
+.qt-page {
+    color: var(--tx);
+    background: var(--bg);
+    padding: 24px 28px 40px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Headings */
+.qt-topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.qt-heading {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.qt-subheading {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.qt-lead {
+    margin: 6px 0 0;
+    color: var(--mu);
+    font-size: 14px;
+}
+
+/* Panels */
+.qt-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.qt-panel--scroll {
+    overflow-x: auto;
+}
+
+/* Form grid */
+.qt-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.qt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.qt-field--spaced {
+    margin-top: 18px;
+}
+
+.qt-label {
+    display: block;
+    font-size: 13px;
+    color: var(--mu);
+    margin-bottom: 2px;
+}
+
+/* Inputs */
+.qt-control {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--tx);
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.qt-control:focus {
+    outline: 2px solid var(--ac);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+.qt-control--area {
+    resize: vertical;
+    min-height: 52px;
+}
+
+.qt-control--desc {
+    min-width: 260px;
+}
+
+.qt-control--hsn {
+    width: 120px;
+}
+
+.qt-control--qty {
+    width: 90px;
+}
+
+.qt-control--rate {
+    width: 120px;
+}
+
+.qt-control--gst {
+    width: 90px;
+}
+
+/* Buttons */
+.qt-btn {
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: filter 0.15s, background 0.15s;
+}
+
+.qt-btn--primary {
+    background: var(--ac);
+    color: #fff;
+}
+
+.qt-btn--primary:hover {
+    filter: brightness(1.1);
+}
+
+.qt-btn--outline {
+    background: transparent;
+    color: var(--tx);
+    border-color: var(--ln);
+}
+
+.qt-btn--outline:hover {
+    background: var(--sf2);
+}
+
+.qt-btn--small {
+    padding: 9px 16px;
+    font-size: 14px;
+}
+
+.qt-btn:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+/* Table */
+.qt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.qt-table th {
+    text-align: left;
+    background: var(--sf2);
+    color: var(--mu);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 12px;
+}
+
+.qt-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--ln);
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.qt-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.qt-table__row--link {
+    cursor: pointer;
+}
+
+.qt-table__row--link:hover {
+    background: var(--sf2);
+}
+
+.qt-num {
+    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* Badge */
+.qt-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.qt-badge--draft {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--mu);
+}
+
+/* Items footer + actions */
+.qt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ln);
+}
+
+.qt-total {
+    font-size: 18px;
+}
+
+.qt-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+    .qt-page {
+        padding: 20px 16px 40px;
+    }
+
+    .qt-topbar {
+        flex-direction: column;
+    }
+}

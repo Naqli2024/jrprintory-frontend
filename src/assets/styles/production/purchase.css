@@ -1,0 +1,188 @@
+.po-page {
+  padding: 24px 28px 40px;
+  color: var(--tx);
+  background: var(--bg);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ---------- header ---------- */
+.po-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.po-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.po-hint {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: var(--mu);
+}
+
+/* ---------- buttons ---------- */
+.po-btn {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ac);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.po-btn:hover {
+  background:  #5a9fff;;
+}
+
+.po-btn:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+.po-btn--small {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.po-form-submit {
+  margin-top: 4px;
+}
+
+/* ---------- panels ---------- */
+.po-panel {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+}
+
+.po-panel--table {
+  overflow-x: auto;
+}
+
+/* ---------- form ---------- */
+.po-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.po-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--mu);
+}
+
+.po-field select,
+.po-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  background: var(--bg);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.po-field select:focus,
+.po-field input:focus {
+  outline: none;
+  border-color: var(--ac);
+}
+
+/* ---------- table ---------- */
+.po-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.po-table th,
+.po-table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.po-table thead th {
+  background: var(--sf2);
+  color: var(--mu);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.po-table thead th:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.po-table thead th:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.po-table tbody tr {
+  border-bottom: 1px solid var(--ln);
+}
+
+.po-table__id {
+  font-weight: 700;
+}
+
+/* ---------- status badges ---------- */
+.po-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.po-badge--done {
+  background: rgba(34, 197, 94, 0.14);
+  color: var(--gr);
+}
+
+.po-badge--pending {
+   background: rgba(245, 158, 11, 0.14);
+  color: var(--yl);
+}
+
+.po-badge--draft {
+   background: rgba(148, 163, 184, 0.14);
+  color: var(--mu);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .po-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .po-head {
+    flex-direction: column;
+  }
+  .po-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

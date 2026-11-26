@@ -1,0 +1,331 @@
+/* Communication centre — all classes are prefixed "cm-" to avoid clashes.
+   Colour tokens fall back to your app's variables if they exist. */
+.cm-root {
+    color: var(--tx);
+    padding: 24px 28px 40px;
+    box-sizing: border-box;
+}
+
+.cm-root *,
+.cm-root *::before,
+.cm-root *::after {
+    box-sizing: border-box;
+}
+
+/* Header */
+.cm-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cm-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.cm-badge {
+    background: var(--ac2);
+    color: var(--ac);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.cm-intro {
+    color: var(--mu);
+    margin: 14px 0 20px;
+    font-size: 14px;
+}
+
+.cm-muted {
+    color: var(--mu);
+}
+
+/* Panels */
+.cm-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 18px;
+    padding: 22px 24px;
+}
+
+.cm-panel-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Stats row */
+.cm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.cm-stat small {
+    display: block;
+    color: var(--mu);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.cm-stat b {
+    font-size:24px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cm-stat-warn {
+    color: var(--yl);
+}
+
+.cm-stat-ok {
+    color: var(--gr);
+}
+
+.cm-stat-bad {
+    color: var(--rd);
+}
+
+/* Rules + composer */
+.cm-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.cm-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ln);
+    cursor: pointer;
+    line-height: 1.45;
+}
+
+.cm-rule input {
+    width: 15px;
+    height: 15px;
+    margin-top: 4px;
+    accent-color: var(--ac);
+    flex-shrink: 0;
+}
+
+.cm-field {
+    margin-bottom: 16px;
+}
+
+.cm-field label {
+    display: block;
+    color: var(--mu);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+.cm-input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--tx);
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.cm-input::placeholder {
+    color: var(--mu);
+}
+
+.cm-input:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 1px;
+}
+
+.cm-input:disabled {
+    opacity: 0.8;
+    cursor: default;
+    resize: none;
+}
+
+/* Buttons */
+.cm-btn {
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.1;
+}
+
+.cm-btn:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+.cm-btn-main {
+    background: var(--ac);
+    color: #fff;
+}
+
+.cm-btn-main:hover {
+    filter: brightness(1.1);
+}
+
+.cm-btn-ghost {
+    background: transparent;
+    color: var(--tx);
+    border-color: var(--ln);
+}
+
+.cm-btn-ghost:hover {
+    background: var(--sf2)
+}
+
+.cm-btn-sm {
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+/* Filter chips */
+.cm-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cm-chip {
+    background: transparent;
+    color: var(--mu);
+    border: 1px solid var(--ln);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cm-chip:hover {
+    color: var(--tx);
+}
+
+.cm-chip-active {
+    background: var(--ac2);
+    border-color: var(--ac);
+    color: var(--ac);
+}
+
+/* Message cards */
+.cm-msg {
+    margin-bottom: 18px;
+}
+
+.cm-msg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cm-kind {
+    display: inline-block;
+    background: var(--ac2);
+    color: var(--ac);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    border-radius: 8px;
+    vertical-align: middle;
+}
+
+.cm-status {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.cm-status-queued {
+    background: var(--ac2);
+    color: var(--ac);
+}
+
+.cm-status-sent {
+    background: rgba(255, 138, 43, 0.14);
+    color: var(--yl);
+}
+
+.cm-msg-body {
+    margin-top: 10px;
+    min-height: 96px;
+}
+
+.cm-msg-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cm-phone {
+    width: 190px;
+}
+
+.cm-link {
+    text-align: center;
+}
+
+.cm-empty {
+    color: var(--mu);
+    text-align: center;
+    padding: 16px 0;
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .cm-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cm-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .cm-root {
+        padding: 16px;
+    }
+
+    .cm-title {
+        font-size: 24px;
+    }
+
+    .cm-phone {
+        width: 100%;
+    }
+}

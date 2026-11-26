@@ -1,0 +1,167 @@
+/* All classes are prefixed with "jp-" so they won't clash with the rest of the app */
+
+.jp-page {
+    background: var(--bg);
+    color: var(--tx);
+    padding: 24px 28px 40px;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+.jp-head {
+    margin: 0 0 18px;
+}
+
+.jp-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.jp-intro {
+    margin: 0 0 22px;
+    font-size: 16px;
+    color: var(--mu);
+}
+
+/* Panels (stat tiles + table wrapper) */
+.jp-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 22px;
+}
+
+/* Summary tiles */
+.jp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.jp-stat {
+    padding: 24px 26px;
+}
+
+.jp-stat-label {
+    display: block;
+    font-size: 14px;
+    color: var(--mu);
+    margin-bottom: 12px;
+}
+
+.jp-stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.jp-tone-good {
+    color: var(--gr);
+}
+
+.jp-tone-warn {
+    color: var(--yl);
+}
+
+.jp-tone-bad {
+    color: var(--rd);
+}
+
+/* Table */
+.jp-panel>.jp-scroll {
+    padding: 22px 22px 22px;
+}
+
+.jp-scroll {
+    overflow-x: auto;
+}
+
+.jp-grid {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.jp-grid th {
+    background: var(--sf2);
+    color: var(--mu);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 12px;
+    white-space: nowrap;
+}
+
+.jp-grid th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.jp-grid th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.jp-grid td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--ln);
+    vertical-align: middle;
+    font-size: 14px;
+    color: var(--tx);
+}
+
+.jp-grid tbody tr:last-child td {
+    border-bottom: 1px solid var(--ln);
+}
+
+.jp-num {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.jp-faint {
+    color: var(--mu);
+}
+
+.jp-joblink {
+    color:#8ab4ff;;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+}
+
+.jp-joblink:hover {
+    color: #b5ceff;
+}
+
+.jp-joblink:focus-visible {
+    outline: 2px solid  #8ab4ff;;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.jp-empty {
+    text-align: center;
+    color: var(--mu);
+    padding: 28px 12px;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+    .jp-page {
+        padding: 20px 14px 32px;
+    }
+
+    .jp-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .jp-stat-value {
+        font-size: 30px;
+    }
+}

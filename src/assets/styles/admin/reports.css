@@ -1,0 +1,103 @@
+.rpt-page {
+  padding: 24px 28px 40px;
+  color: var(--tx);
+  background: var(--bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.rpt-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.rpt-subtitle {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: var(--mu);
+}
+
+.rpt-panel {
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+/* Summary cards */
+.rpt-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rpt-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rpt-stat-label {
+  font-size: 14px;
+  color: var(--mu);
+}
+
+.rpt-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Payment breakdown */
+.rpt-breakdown-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rpt-method-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.rpt-method-name {
+  width: 70px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.rpt-track {
+  flex: 1;
+  height: 9px;
+  background: var(--sf2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rpt-fill {
+  display: block;
+  height: 100%;
+  background: var(--ac);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.rpt-method-amount {
+  min-width: 90px;
+  text-align: right;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .rpt-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .rpt-page {
+    padding: 16px;
+  }
+}

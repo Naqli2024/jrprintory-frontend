@@ -1,0 +1,352 @@
+/* Delivery challan module — every class is prefixed "dc-" so nothing collides with app styles */
+.dc-page {
+    flex: 1;
+    padding: 24px 28px 40px;
+    color: var(--tx);
+    background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+
+/* ---------- page header ---------- */
+.dc-page__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.dc-page__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.dc-page__sub {
+    margin: 0 0 18px;
+    color: var(--mu);
+    font-size: 15px;
+}
+
+/* ---------- buttons ---------- */
+.dc-btn {
+    border: 1px solid var(--ac);
+    background: var(--ac);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dc-btn--outline {
+    background: transparent;
+    border-color: var(--ln);
+    color: var(--tx);
+}
+
+.dc-btn--sm {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.dc-btn:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+/* ---------- stat cards ---------- */
+.dc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.dc-stat {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.dc-stat__label {
+    display: block;
+    color: var(--mu);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.dc-stat__value {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.dc-stat__value--warn {
+    color: var(--yl);
+}
+
+.dc-stat__value--ok {
+    color: var(--gr);
+}
+
+.dc-stat__value--bad {
+    color: var(--mu);
+}
+
+/* ---------- generic panel ---------- */
+.dc-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+/* ---------- table ---------- */
+.dc-table-wrap {
+    overflow-x: auto;
+}
+
+.dc-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.dc-table th {
+    text-align: left;
+    background: var(--sf2);
+    color: var(--mu);
+    padding: 9px 12px;
+    font-size: 16px;
+}
+
+.dc-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--ln);
+    font-size: 14px;
+}
+
+.dc-table__link {
+    color: #8ab4ff;
+}
+.dc-table__actions {
+    display: flex; gap: 8px;
+    white-space: nowrap;
+}
+
+.dc-table__empty {
+    text-align: center;
+    color: var(--mu);
+}
+
+/* ---------- status badge ---------- */
+.dc-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--ac2);
+    color: var(--ac);
+}
+
+.dc-badge--approved {
+    background: var(--ac2);
+    color:var(--ac);
+}
+
+.dc-badge--dispatched {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--yl);
+}
+
+.dc-badge--delivered {
+     background: rgba(34, 197, 94, 0.14);
+    color: var(--gr);
+}
+
+.dc-badge--draft {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--mu);
+}
+
+.dc-badge--cancelled {
+    background:var(--ac2);
+    color: var(--ac);
+}
+
+/* ---------- form ---------- */
+.dc-form__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px 16px;
+}
+
+.dc-form__row {
+    margin-top: 16px;
+}
+
+.dc-form__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.dc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dc-field__label {
+    color: var(--mu);
+    font-size: 14px;
+}
+
+.dc-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--tx);
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font: inherit;
+}
+
+.dc-input:focus-visible {
+    outline: 2px solid var(--ac);
+}
+
+.dc-input--area {
+    resize: vertical;
+}
+
+/* ---------- printable sheet (always light) ---------- */
+.dc-sheet {
+    background: #fff;
+    color: #000;
+    padding: 48px 50px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.dc-sheet__title {
+    margin: 0 0 18px;
+    font-size: 20px;
+}
+
+.dc-sheet__block {
+    margin: 0 0 16px;
+}
+
+.dc-sheet__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 16px;
+}
+
+.dc-sheet__table th {
+    text-align: left;
+    background: #eef1f6;
+    color: #444;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.dc-sheet__table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #dde2ea;
+}
+
+.dc-sheet__qty {
+    width: 120px;
+}
+
+.dc-sheet__note {
+    font-style: italic;
+}
+
+.dc-sheet__sign {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+}
+
+/* ---------- audit trail ---------- */
+.dc-audit {
+    margin-top: 0;
+    border-radius: 0 0 16px 16px;
+}
+
+.dc-audit__title {
+    margin: 0 0 14px;
+    font-size: 20px;
+}
+
+.dc-audit__item {
+    color: var(--mu);
+    padding: 4px 0;
+}
+
+/* ---------- print ---------- */
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+/* fixes the tiny 0.15" margins in the print preview */
+
+@media print {
+
+    /* show only the challan sheet */
+    body * {
+        visibility: hidden !important;
+    }
+
+    .dc-sheet,
+    .dc-sheet * {
+        visibility: visible !important;
+    }
+
+    /* let the sheet flow from the top-left of the page */
+    .dc-sheet {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 0;
+        font-size: 12pt;
+    }
+
+    /* app shell must not clip or collapse the printed page */
+    html,
+    body,
+    #root {
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    .dc-page {
+        padding: 0;
+        overflow: visible;
+    }
+
+    .dc-noprint {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .dc-form__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dc-stats {
+        grid-template-columns: 1fr;
+    }
+}

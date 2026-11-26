@@ -1,0 +1,271 @@
+
+/* ---------- Layout variables ---------- */
+
+:root {
+  --sb-w: 105px;
+  --sb-w-collapsed: 64px;
+}
+
+
+/* ---------- Body wrapper ---------- */
+
+.body-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--hdr-h));
+  margin-top: var(--hdr-h);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar-main {
+  position: fixed;
+  top: var(--hdr-h);
+  left: 0;
+  bottom: 0;
+  z-index: 900;
+
+  width: var(--sb-w);
+  display: flex;
+  flex-direction: column;
+
+  background: var(--bg);
+  border-right: 1px solid var(--ln);
+  box-sizing: border-box;
+
+  overflow: hidden;
+  transition: width 0.18s ease;
+}
+
+.sidebar-main.collapsed {
+  width: var(--sb-w-collapsed);
+}
+
+/* ---------- Sidebar navigation ---------- */
+
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 10px 8px;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--ln) transparent;
+}
+
+.sidebar-group + .sidebar-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ln);
+}
+
+/* ---------- Sidebar items ---------- */
+
+.sidebar-link {
+  position: relative;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  padding: 12px 4px 10px;
+  margin-bottom: 4px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--tx);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.sidebar-link:hover {
+  color: var(--tx);
+}
+
+.sidebar-link.active {
+  background: var(--ac2);
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.sidebar-link:focus-visible,
+.sidebar-desktop-collapse:focus-visible,
+.sidebar-mobile-toggle:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+/* ---------- Sidebar icon ---------- */
+
+.sidebar-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.sidebar-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Badge ---------- */
+
+.sidebar-badge {
+  position: absolute;
+  top: -8px;
+  right: -14px;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 999px;
+  background: var(--rd);
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Collapse button ---------- */
+
+.sidebar-desktop-collapse {
+  flex-shrink: 0;
+  margin: 8px auto 10px;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+}
+
+.sidebar-desktop-collapse:hover {
+  color: var(--mu);
+  border-color: var(--ac);
+}
+
+/* ---------- Main content ---------- */
+
+.sidebar-main-bar {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin-left: var(--sb-w);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+
+  transition: margin-left 0.18s ease;
+}
+
+.sb-collapsed .sidebar-main-bar {
+  margin-left: var(--sb-w-collapsed);
+}
+
+/* ---------- Mobile controls ---------- */
+
+.sidebar-mobile-toggle,
+.sidebar-mobile-backdrop {
+  display: none;
+}
+
+/* ---------- Mobile responsive ---------- */
+
+@media (max-width: 600px) {
+
+  .sidebar-main,
+  .sidebar-main.collapsed {
+    width: var(--sb-w);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar-main.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-desktop-collapse {
+    display: none;
+  }
+
+  .sidebar-main-bar,
+  .sb-collapsed .sidebar-main-bar {
+    margin-left: 0;
+  }
+
+  .sidebar-mobile-toggle {
+    position: fixed;
+    left: 10px;
+    bottom: 14px;
+    z-index: 950;
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--ln);
+    border-radius: 50%;
+
+    background: var(--bg);
+    color: var(--tx);
+    cursor: pointer;
+  }
+
+  .sidebar-mobile-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--hdr-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 880;
+
+    border: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-main,
+  .sidebar-main-bar,
+  .sidebar-link {
+    transition: none;
+  }
+}

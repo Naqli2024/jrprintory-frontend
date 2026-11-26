@@ -1,0 +1,344 @@
+.onb-app {
+    min-height:100vh;
+    background: var(--bg);
+    color: var(--tx);
+    font-family: "Inter", system-ui, sans-serif;
+    box-sizing: border-box;
+}
+
+.onb-app *,
+.onb-app *::before,
+.onb-app *::after {
+    box-sizing: inherit;
+}
+
+/* layout */
+.onb-main {
+    min-width: 0;
+    padding: 24px 28px 40px;
+    margin: 0 auto;
+}
+
+/* headings and text */
+.onb-title {
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.onb-title--detail {
+    margin-top: 10px;
+}
+
+.onb-subtitle {
+    font-size: 16px;
+    margin: 0 0 14px;
+}
+
+.onb-muted {
+    color: var(--mu);
+    margin: 4px 0 0;
+}
+
+.onb-note {
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.onb-pagehead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+/* buttons */
+.onb-btn {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--ac);
+    color: #fff;
+    border: 1px solid transparent;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.onb-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.onb-btn--ghost {
+    background: transparent;
+    color: var(--tx);
+    border-color: var(--ln);
+}
+
+.onb-btn--small {
+    padding: 9px 14px;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+.onb-btn--gap {
+    margin-top: 20px;
+}
+
+.onb-btn:focus-visible,
+.onb-app input:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+/* panels */
+.onb-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.onb-panel--table {
+    padding: 22px;
+    overflow-x: auto;
+}
+
+/* table */
+.onb-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.onb-table th {
+    text-align: left;
+    font-size: 16px;
+    color: var(--mu);
+    background:var(--sf2);
+    padding: 9px 12px;
+}
+
+.onb-table th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.onb-table th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.onb-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--ln);
+}
+
+.onb-row {
+    cursor: pointer;
+}
+
+.onb-row:hover {
+    background: var(--sf2);
+}
+
+.onb-chip {
+    background: var(--ac2);
+    color: var(--ac);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.onb-progress-cell {
+    min-width: 140px;
+}
+
+.onb-meter {
+    height: 8px;
+    background:var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.onb-meter i {
+    display: block;
+    height: 100%;
+    background: var(--ac);
+    border-radius: 99px;
+}
+
+/* forms */
+.onb-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.onb-fields--two {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.onb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--mu);
+    font-size: 14px;
+}
+
+.onb-field--gap {
+    margin-top: 22px;
+    margin-bottom: 6px;
+}
+
+.onb-field input,
+.onb-input {
+    background: var(--bg);
+    border: 1px solid var(--ln);
+    color: var(--tx);
+    border-radius: 12px;
+    padding: 10px;
+    font: inherit;
+    font-size: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.onb-input[type="file"] {
+    padding: 10px;
+}
+
+/* stage path */
+.onb-steps {
+    display: flex;
+    margin: 22px 0 18px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.onb-step {
+    flex: 1 0 150px;
+    text-align: center;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--sf);
+    color: var(--mu);
+    margin-right: -8px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
+}
+
+.onb-step:first-child {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+}
+
+.onb-step--done {
+    background: var(--gr);
+    color: #052e16;
+}
+
+.onb-step--now {
+    background: var(--ac);
+    color: #fff;
+}
+
+/* three columns */
+.onb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.onb-grid .onb-panel {
+    margin-bottom: 0;
+    min-height: 540px;
+}
+
+/* checklist */
+.onb-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ln);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.onb-check--static {
+    cursor: default;
+}
+
+.onb-check input {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--ac);
+}
+
+/* documents and actions */
+.onb-docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.onb-doc {
+    margin: 0;
+    width: 96px;
+}
+
+.onb-doc img {
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--ln);
+}
+
+.onb-doc figcaption {
+    font-size: 11px;
+    color: var(--mu);
+    margin-top: 4px;
+    word-break: break-word;
+}
+
+.onb-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+    .onb-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .onb-grid .onb-panel {
+        min-height: 0;
+    }
+
+    .onb-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .onb-main {
+        padding: 18px 14px;
+    }
+
+    .onb-fields,
+    .onb-fields--two {
+        grid-template-columns: 1fr;
+    }
+}

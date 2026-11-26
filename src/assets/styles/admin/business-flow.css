@@ -1,0 +1,116 @@
+/* Theme tokens: reuse your app's variables if they exist, else fall back to dark defaults */
+.bflow-page {
+    --bflow-text: var(--tx, #e8eaed);
+    --bflow-muted: var(--mu, #8b93a1);
+    --bflow-accent: var(--ac, #3b82f6);
+    --bflow-surface: var(--card, #0e1116);
+    --bflow-border: var(--bd, #232833);
+
+    color: var(--tx);
+    padding: 24px 28px 40px;
+}
+
+.bflow-head {
+    margin-bottom: 6px;
+}
+
+.bflow-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.bflow-intro {
+    margin: 10px 0 18px;
+    color: var(--mu);
+    font-size: 14px;
+}
+
+.bflow-panel {
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 18px;
+    padding: 20px 20px 24px;
+    margin-bottom: 18px;
+}
+
+.bflow-panel-title {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bflow-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap:20px 8px;
+    align-items: stretch;
+}
+
+.bflow-step {
+    flex: 1;
+    min-width:190px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--tx);
+    font: inherit;
+    background: var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    padding: 14px 20px;
+    transition: border-color 0.15s ease;
+}
+
+.bflow-step:hover,
+.bflow-step:focus-visible {
+    border-color: var(--ac);
+    outline: none;
+}
+
+.bflow-step-no {
+    color: var(--mu);
+}
+
+.bflow-step-name {
+    font-size: 13px;
+}
+
+.bflow-step-status {
+    color: var(--ac);
+    margin: 2px 0;
+    font-size: 13px;
+}
+
+.bflow-step-note {
+    color: var(--mu);
+    font-size: 13px;
+}
+
+.bflow-arrow {
+    align-self: center;
+    color: var(--mu);
+}
+
+.bflow-muted {
+    margin: 0;
+    color: var(--mu);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .bflow-page {
+        padding: 16px;
+    }
+
+    .bflow-step {
+        min-width: 100%;
+    }
+
+    .bflow-arrow {
+        display: none;
+    }
+}
