@@ -1,0 +1,1 @@
+export const apiUrl="https://jrprintory-backend.onrender.com/api"

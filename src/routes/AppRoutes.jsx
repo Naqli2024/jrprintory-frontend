@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../components/Header'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import PrintoryMain from '../pages/Dashboard/PrintoryMain'
 import JobOrders from '../pages/Production/Job/JobOrders'
 import Purchase from '../pages/Production/Purchase/Purchase'
@@ -22,12 +22,16 @@ import CommCentre from '../pages/Backoffice/Communication/CommCentre'
 import Reports from '../pages/Admin/Reports/Reports'
 import SalesIQ from '../pages/Admin/SalesIQ/SalesIQ'
 import BusinessFlow from '../pages/Admin/Business/BusinessFlow'
+import LoginPage from '../pages/Auth/LoginPage'
 
 const AppRoutes = () => {
+  const location=useLocation();
+  const hideHeader=location.pathname==="/"
   return (
     <>
-      <Header />
+      {!hideHeader && <Header />}
       <Routes>
+        <Route path='/' element={<LoginPage/>}/>
         <Route path='/counter' element={<PrintoryMain />}>
           <Route path='pos' element={<POS />} />
           <Route path='invoices' element={<Invoices />} />

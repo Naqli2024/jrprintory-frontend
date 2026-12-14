@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap');
+
+.jp-root {
+    min-height: 100vh;
+    display: flex;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    color: var(--tx);
+    background: var(--bg);
+}
+
+.jp-root *,
+.jp-root *::before,
+.jp-root *::after {
+    box-sizing: border-box;
+}
+
+/* Form panel */
+.jp-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.jp-form {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 36px;
+    background:var(--sf);
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(17, 24, 39, 0.10), 0 2px 6px rgba(17, 24, 39, 0.06);
+}
+
+.jp-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 0 auto 32px;
+    padding: 8px 20px 8px 14px;
+    border: 2px solid var(--ln);
+    border-radius: 999px;
+}
+
+.jp-logo-mark {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.jp-logo-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.jp-form h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.jp-sub {
+    margin: 0 0 28px;
+    text-align: center;
+    color: var(--mu);
+    font-size: 12px;
+}
+
+.jp-error {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #fdecf4;
+    color: #9b1457;
+    font-size: 0.925rem;
+}
+
+.jp-error svg {
+    flex: none;
+    margin-top: 1px;
+}
+
+.jp-field {
+    display: block;
+    margin-bottom: 18px;
+}
+
+.jp-field>span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.jp-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--ln);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--mu);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.jp-input:focus-within {
+    border-color: var(--ac);
+    box-shadow: 0 0 0 3px rgba(0, 163, 224, .18);
+    color: var(--sub);
+}
+
+.jp-input input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--mu);
+}
+
+.jp-input input::placeholder {
+    color: #9aa3b2;
+}
+
+.jp-eye {
+    border: 0;
+    background: none;
+    padding: 4px;
+    margin-right: -4px;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 6px;
+    display: grid;
+}
+
+.jp-eye:hover {
+    color: var(--ac);
+}
+
+.jp-eye:focus-visible,
+.jp-submit:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+.jp-submit {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ac);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .15s;
+}
+
+.jp-submit:hover:not(:disabled) {
+    background:  #00a3e0;
+}
+
+.jp-submit:disabled {
+    opacity: .75;
+    cursor: progress;
+}
+
+.jp-spin {
+    animation: jp-rot .8s linear infinite;
+}
+
+@keyframes jp-rot {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .jp-spin {
+        animation-duration: 2.5s;
+    }
+
+    .jp-input,
+    .jp-submit {
+        transition: none;
+    }
+}
+
+
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+    .jp-main {
+        padding: 36px 24px;
+    }
+
+    .jp-form {
+        max-width: 400px;
+        padding: 36px 30px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+    .jp-root {
+        min-height: 100vh;
+        min-height: 100dvh;
+        width: 100%;
+    }
+
+    .jp-main {
+        width: 100%;
+        padding: 24px 16px;
+    }
+
+    .jp-form {
+        width: 100%;
+        max-width: 100%;
+        padding: 32px 22px;
+        border-radius: 14px;
+    }
+
+    .jp-logo {
+        margin-bottom: 26px;
+    }
+
+    .jp-form h1 {
+        font-size: 22px;
+    }
+
+    .jp-sub {
+        margin-bottom: 24px;
+        font-size: 12px;
+    }
+
+    .jp-field {
+        margin-bottom: 16px;
+    }
+
+    .jp-input {
+        height: 46px;
+    }
+
+    .jp-submit {
+        height: 46px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 380px) {
+    .jp-main {
+        padding: 18px 12px;
+    }
+
+    .jp-form {
+        padding: 26px 16px;
+    }
+
+    .jp-form h1 {
+        font-size: 20px;
+    }
+
+    .jp-logo {
+        padding: 7px 16px;
+        margin-bottom: 22px;
+    }
+
+    .jp-error {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+

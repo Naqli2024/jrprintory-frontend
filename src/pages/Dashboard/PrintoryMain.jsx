@@ -1,31 +1,35 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, PanelLeftClose, PanelLeft } from "lucide-react";
+import { Menu, X, PanelLeftClose, PanelLeft, LogOut } from "lucide-react";
 
 import { SidebarData } from "../../helpers/SidebarData";
 
 import "../../assets/styles/sidebar.css";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { useDispatch } from "react-redux";
+import { logout } from "../../redux/Authentication/AuthSlice";
+import { toast } from "react-toastify";
 
-// Which sidebar groups each top-tab role shows.
-// Back Office shows everything.
+
 const ROLE_GROUPS = {
   counter: ["counter"],
   production: ["production"],
   admin: ["admin"],
-  "back-office": ["back-office"], // null = all groups
+  "back-office": ["back-office"],
 };
 
-// Red count badges, keyed by item path. Fill from live data (API / store).
-// Example: { invoices: 1, "job-orders": 1, purchase: 1, "comm-centre": 2 }
+
 const useBadges = () => ({});
 
 const PrintoryMain = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const badges = useBadges();
+  const dispatch = useDispatch();
 
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [showLogout, setShowLogout] = useState(false);
 
   const currentRole = location.pathname.split("/")[1] || "counter";
   const basePath = `/${currentRole}`;
@@ -54,12 +58,22 @@ const PrintoryMain = () => {
       setIsMobileOpen(false);
     }
   };
-
+  const handleConfirmLogout = async () => {
+    try {
+      const response = await dispatch(logout()).unwrap();
+      setShowLogout(false);
+      toast.success(response.message);
+      navigate("/");
+    }
+    catch (error) {
+       setShowLogout(false);
+       toast.error(error)
+    }
+  };
   return (
     <div
-      className={`body-wrap ${isMobileOpen ? "mobile-sidebar-open" : ""} ${
-        isCollapsed ? "sb-collapsed" : ""
-      }`}
+      className={`body-wrap ${isMobileOpen ? "mobile-sidebar-open" : ""} ${isCollapsed ? "sb-collapsed" : ""
+        }`}
     >
       {/* Mobile sidebar toggle */}
       <button
@@ -84,9 +98,8 @@ const PrintoryMain = () => {
 
       <aside
         id="sb"
-        className={`sidebar-main ${isCollapsed ? "collapsed" : ""} ${
-          isMobileOpen ? "mobile-open" : ""
-        }`}
+        className={`sidebar-main ${isCollapsed ? "collapsed" : ""} ${isMobileOpen ? "mobile-open" : ""
+          }`}
       >
         <nav className="sidebar-nav" aria-label="Section navigation">
           {allSidebarGroups.map((group, index) => (
@@ -103,9 +116,8 @@ const PrintoryMain = () => {
                   <button
                     key={item.path || item.label}
                     type="button"
-                    className={`sidebar-link sidebar-item ${
-                      isActive ? "active" : ""
-                    }`}
+                    className={`sidebar-link sidebar-item ${isActive ? "active" : ""
+                      }`}
                     onClick={() => handleNavigation(item.path)}
                     title={isCollapsed ? item.label : undefined}
                     aria-current={isActive ? "page" : undefined}
@@ -129,21 +141,39 @@ const PrintoryMain = () => {
           ))}
         </nav>
 
-        {/* Desktop collapse button */}
-        <button
-          type="button"
-          className="sidebar-desktop-collapse"
-          onClick={() => setIsCollapsed((p) => !p)}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-        >
-          {isCollapsed ? <PanelLeft size={18} /> : <PanelLeftClose size={18} />}
-        </button>
+        <div className="sidebar-footer">
+          <button
+            type="button"
+            className="sidebar-logout"
+            onClick={() => setShowLogout(true)}
+            title="Logout"
+            aria-label="Logout"
+          >
+            <LogOut size={20} />
+
+          </button>
+
+          {/* Desktop collapse button */}
+          <button
+            type="button"
+            className="sidebar-desktop-collapse"
+            onClick={() => setIsCollapsed((p) => !p)}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {isCollapsed ? <PanelLeft size={18} /> : <PanelLeftClose size={18} />}
+          </button>
+        </div>
+
       </aside>
 
       <main id="main" className="sidebar-main-bar">
         <Outlet />
       </main>
+      {showLogout && <ConfirmDialog
+        open={showLogout}
+        onClose={() => setShowLogout(false)}
+        onConfirm={handleConfirmLogout} />}
     </div>
   );
 };

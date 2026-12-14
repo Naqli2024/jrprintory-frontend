@@ -1,4 +1,9 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { getUserDetails } from "../../../redux/Authentication/AuthSlice";
+
 import "../../../assets/styles/backoffice/settings.css";
 
 const COMPANY_FIELDS = [
@@ -20,89 +25,162 @@ const COMPANY_FIELDS = [
 ];
 
 const INITIAL_COMPANY = {
-  legalName: "JRprintory",
-  tan: "MRIJ02595F",
-  pan: "AAXFJ2894C",
+  legalName: "",
+  tan: "",
+  pan: "",
   gstin: "",
-  headOffice: "107/66, Milerpuram, Tuticorin - 628008",
-  branchOffice:
-    "F5, Plot No 122, Ram Nagar Ext, Madipakam, Chennai Tamil Nadu 600091",
-  placeOfSupply: "Tamil Nadu (33)",
-  bankName: "Bank of India",
-  accountNumber: "828220110000108",
-  accountName: "JRprintory",
-  ifsc: "BKID0008282",
-  contactPerson: "Rohit Peter",
-  contactPhone: "+91 9787 737 737",
-  defaultNotes: "Looking forward for your business.",
+  headOffice: "",
+  branchOffice: "",
+  placeOfSupply: "",
+  bankName: "",
+  accountNumber: "",
+  accountName: "",
+  ifsc: "",
+  contactPerson: "",
+  contactPhone: "",
+  defaultNotes: "",
   website: "",
 };
 
-const INITIAL_BUSINESS = { name: "JR Printory", taxRate: 5 };
-
 export default function Settings({ onResetDemo, onSignatureChange }) {
-  const [business, setBusiness] = useState(INITIAL_BUSINESS);
+  const dispatch = useDispatch();
+
+  // Redux state
+  const { user, loading} = useSelector(
+    (state) => state.authAdmin
+  );
+
+  const [business, setBusiness] = useState({
+    name: "",
+    taxRate: 5,
+  });
+
   const [company, setCompany] = useState(INITIAL_COMPANY);
   const [signature, setSignature] = useState(null);
 
-  const updateCompany = (key, value) =>
-    setCompany((prev) => ({ ...prev, [key]: value }));
+  // Fetch user details using logged-in user ID
+  useEffect(() => {
+    const userId = user?._id || user?.id;
 
+    if (userId && !user?.businessId?.businessName) {
+      dispatch(getUserDetails(userId));
+    }
+  }, [dispatch, user?._id, user?.id, user?.businessId?.businessName]);
+
+  // Populate business details from API response
+  useEffect(() => {
+    if (user?.businessId) {
+      const businessDetails = user.businessId;
+
+      setBusiness((prev) => ({
+        ...prev,
+        name: businessDetails.businessName || "",
+      }));
+
+      setCompany((prev) => ({
+        ...prev,
+        legalName: businessDetails.businessName || "",
+        gstin: businessDetails.gstNo || "",
+        headOffice: businessDetails.address || "",
+        contactPhone: businessDetails.mobileNumber || "",
+        contactPerson:user.name || ""
+      }));
+    }
+  }, [user]);
+
+  // Update company fields
+  const updateCompany = (key, value) => {
+    setCompany((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  // Reset demo data
   const handleReset = () => {
     if (window.confirm("Reset all demo data?")) {
-      setBusiness(INITIAL_BUSINESS);
+      setBusiness({
+        name: "",
+        taxRate: 5,
+      });
+
       setCompany(INITIAL_COMPANY);
       setSignature(null);
+
       onResetDemo?.();
     }
   };
 
+  // Signature upload
   const handleSignature = (e) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
+
     const reader = new FileReader();
+
     reader.onload = () => {
       setSignature(reader.result);
       onSignatureChange?.(reader.result);
     };
+
     reader.readAsDataURL(file);
   };
 
   return (
     <main className="stg-page">
       <h1 className="stg-title">Settings</h1>
-      <p className="stg-subtitle">Business details and defaults.</p>
 
+      <p className="stg-subtitle">
+        Business details and defaults.
+      </p>
+
+      {loading && <p>Loading business details...</p>}
+
+      
+      {/* Business details */}
       <section className="stg-panel">
         <div className="stg-grid stg-grid--two">
+
           <div className="stg-field">
             <label className="stg-label" htmlFor="business-name">
               Business name
             </label>
+
             <input
               id="business-name"
               className="stg-input"
               value={business.name}
               onChange={(e) =>
-                setBusiness({ ...business, name: e.target.value })
+                setBusiness({
+                  ...business,
+                  name: e.target.value,
+                })
               }
             />
           </div>
+
           <div className="stg-field">
             <label className="stg-label" htmlFor="tax-rate">
               Tax rate (%)
             </label>
+
             <input
               id="tax-rate"
               className="stg-input"
               type="number"
               value={business.taxRate}
               onChange={(e) =>
-                setBusiness({ ...business, taxRate: Number(e.target.value) || 0 })
+                setBusiness({
+                  ...business,
+                  taxRate: Number(e.target.value) || 0,
+                })
               }
             />
           </div>
+
         </div>
+
         <button
           type="button"
           className="stg-btn stg-btn--outline"
@@ -112,38 +190,58 @@ export default function Settings({ onResetDemo, onSignatureChange }) {
         </button>
       </section>
 
+      {/* Company details */}
       <section className="stg-panel">
-        <h2 className="stg-heading">Company details on quotes and invoices</h2>
+        <h2 className="stg-heading">
+          Company details on quotes and invoices
+        </h2>
+
         <div className="stg-grid stg-grid--six">
           {COMPANY_FIELDS.map(({ key, label }) => (
             <div className="stg-field" key={key}>
-              <label className="stg-label" htmlFor={`co-${key}`}>
+              <label
+                className="stg-label"
+                htmlFor={`co-${key}`}
+              >
                 {label}
               </label>
+
               <input
                 id={`co-${key}`}
                 className="stg-input"
                 value={company[key]}
-                onChange={(e) => updateCompany(key, e.target.value)}
+                onChange={(e) =>
+                  updateCompany(key, e.target.value)
+                }
               />
             </div>
           ))}
         </div>
       </section>
 
+      {/* Authorised signature */}
       <section className="stg-panel">
-        <h2 className="stg-heading">Authorised signature</h2>
+        <h2 className="stg-heading">
+          Authorised signature
+        </h2>
+
         <p className="stg-subtitle">
           Shown above “Authorized Signature” on every quote and invoice.
         </p>
+
         <input
           className="stg-input stg-input--file"
           type="file"
           accept="image/*"
           onChange={handleSignature}
         />
+
         {signature && (
-          <img className="stg-signature-preview" src={signature} alt="Signature preview" />
+          <img
+            className="stg-signature-preview"
+            src={signature}
+            alt="Signature preview"
+          />
         )}
       </section>
     </main>
