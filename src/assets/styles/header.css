@@ -47,7 +47,7 @@
 }
 
 .ind-pill {
-  padding: 6px 12px;
+  padding: 12px 20px;
   border-radius: 20px;
   background: var(--ac2);
   color: var(--ac);
@@ -61,10 +61,13 @@
 
 .vsw {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 4px;
   padding: 4px;
-  margin-left: 4px;
+  margin-left: auto;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
 }
 
 .vsw-btn {

@@ -57,7 +57,7 @@ export const SidebarData = [
       { path: "customers", icon: <User size={20} />, label: "Customers" },
       { path: "vendors", icon: <Truck size={20} />, label: "Vendors" },
       { path: "comm-centre", icon: <MessageSquare size={20} />, label: "Comm centre" },
-      { path: "settings", icon: <Sun size={20} />, label: "Settings" },
+      // { path: "settings", icon: <Sun size={20} />, label: "Settings" },
     ],
   },
 ];

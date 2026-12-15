@@ -61,9 +61,9 @@ const AppRoutes = () => {
           <Route path='customers' element={<Customers />} />
           <Route path='vendors' element={<Vendors />} />
           <Route path='comm-centre' element={<CommCentre />} />
-          <Route path='settings' element={<Settings />} />
+          {/* <Route path='settings' element={<Settings />} /> */}
         </Route>
-
+         <Route path='/settings' element={<Settings />} />
       </Routes>
     </>
   )

@@ -35,7 +35,7 @@ export default function JrprintoryLogin() {
 
       // Role-based navigation
       switch (role) {
-        case "COUNTER":
+        case "ACCOUNTANT":
           navigate("/counter/pos", { replace: true });
           break;
 
